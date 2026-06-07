@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBeans Coffee - AI Marketing Suite & Control Center</title>
+    <!-- Modern Typography: Outfit & Inter from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-mug-hot brand-icon"></i>
+                <div class="brand-details">
+                    <h2>AeroBeans</h2>
+                    <span>AI CMO Suite v1.0</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="nav-item active" data-tab="brand-bible">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Brand Bible</span>
+                </button>
+                <button class="nav-item" data-tab="storefront">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Storefront Preview</span>
+                </button>
+                <button class="nav-item" data-tab="telegram-bot">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram Assistant</span>
+                </button>
+                <button class="nav-item" data-tab="n8n-automation">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                    <span>Content Automator</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span>Systems Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation & Settings Bar -->
+            <header class="top-bar">
+                <div class="header-title">
+                    <h1>AI Marketing Engine</h1>
+                    <p>Manage, generate, and export your digital brand assets.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="api-key-input">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="gemini-key" placeholder="Enter Gemini API Key (Optional)">
+                    </div>
+                    <button class="btn btn-primary" id="btn-export-docx">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span>Download Docx Report</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab Container Panels -->
+            <div class="panel-container">
+                
+                <!-- Tab Panel 1: Brand Bible -->
+                <section class="panel active" id="panel-brand-bible">
+                    <div class="panel-header-desc">
+                        <h2>Brand Bible (Single Source of Truth)</h2>
+                        <p>Aligned brand strategy, target customer psychology, positioning, and GTM roadmap.</p>
+                    </div>
+                    <div class="bible-workspace">
+                        <div class="bible-nav">
+                            <h3>Sections</h3>
+                            <ul id="bible-sections-menu">
+                                <!-- Generated Dynamically -->
+                            </ul>
+                        </div>
+                        <div class="bible-viewer glass-card">
+                            <div class="bible-loading" id="bible-loader">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <p>Generating Brand Bible...</p>
+                            </div>
+                            <div class="bible-content markdown-body" id="bible-text">
+                                <!-- Loaded via API -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab Panel 2: Storefront Simulator -->
+                <section class="panel" id="panel-storefront">
+                    <div class="panel-header-desc">
+                        <h2>Storefront Preview (Lovable Simulator)</h2>
+                        <p>Simulating the conversion-optimized landing page deployed for AeroBeans Coffee.</p>
+                    </div>
+                    
+                    <div class="storefront-browser glass-card">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="browser-address">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>https://aerobeans.coffee</span>
+                            </div>
+                        </div>
+                        <div class="browser-viewport">
+                            <!-- Simulated E-Commerce Website -->
+                            <div class="store-nav">
+                                <div class="store-logo">
+                                    <i class="fa-solid fa-mug-hot"></i>
+                                    <span>AeroBeans</span>
+                                </div>
+                                <div class="store-links">
+                                    <a href="#hero">Home</a>
+                                    <a href="#about">Our Story</a>
+                                    <a href="#products">Subscriptions</a>
+                                    <a href="#why-us">Why AI Coffee</a>
+                                </div>
+                                <a href="#telegram-bot" class="store-btn-nav btn-telegram-redirect">Order Now</a>
+                            </div>
+
+                            <div class="store-hero" id="hero">
+                                <div class="hero-overlay"></div>
+                                <div class="hero-content">
+                                    <span class="hero-badge">Freshly Roasted. Scientifically Personal.</span>
+                                    <h1>Upgrade Your Morning Productivity Fuel</h1>
+                                    <p>AI taste matching meets roast-on-demand single-origin beans, delivered directly to your Bangalore desk within 48 hours.</p>
+                                    <div class="hero-ctas">
+                                        <a href="#products" class="store-btn btn-store-primary">Explore Products</a>
+                                        <button class="store-btn btn-store-secondary btn-telegram-redirect">
+                                            <i class="fa-brands fa-telegram"></i> Order via Assistant
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="store-section" id="about">
+                                <div class="store-container">
+                                    <div class="about-grid">
+                                        <div class="about-text">
+                                            <span class="section-label">Our Story</span>
+                                            <h2>Crafting the Perfect Blend of Roasting and Technology</h2>
+                                            <p>AeroBeans Coffee was born in Bangalore out of a simple problem: store-bought coffee is stale, and cafe coffee is expensive and generic. We've combined the science of flavor chemistry with consumer psychology to roast beans matching your personal palate and deliver them within 48 hours of roasting.</p>
+                                            <div class="promise-row">
+                                                <div class="promise-item">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>48-Hour Freshness Window</span>
+                                                </div>
+                                                <div class="promise-item">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Ethical Direct-from-Farm Sourcing</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="about-img-placeholder">
+                                            <i class="fa-solid fa-image"></i>
+                                            <span>Premium Studio Roastery Visual (Manus.im Prompt)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="store-section products-section" id="products">
+                                <div class="store-container">
+                                    <div class="section-header-center">
+                                        <span class="section-label">Our Offerings</span>
+                                        <h2>Decoded Flavor Packs</h2>
+                                        <p>Find the subscription tier that matches your productivity requirements.</p>
+                                    </div>
+                                    <div class="products-grid">
+                                        <div class="product-card">
+                                            <div class="prod-badge">Popular</div>
+                                            <div class="prod-img">
+                                                <i class="fa-solid fa-box-open"></i>
+                                            </div>
+                                            <div class="prod-info">
+                                                <h3>The Starter Pack</h3>
+                                                <p>3 single-origin coffee samples (3 x 100g) custom-selected based on your flavor profile quiz.</p>
+                                                <div class="prod-price-row">
+                                                    <span class="price">₹599</span>
+                                                    <button class="btn-order btn-telegram-redirect">Order Now</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="product-card featured">
+                                            <div class="prod-badge bg-accent">Barista Recommended</div>
+                                            <div class="prod-img">
+                                                <i class="fa-solid fa-truck-ramp-box"></i>
+                                            </div>
+                                            <div class="prod-info">
+                                                <h3>Explorer Subscription</h3>
+                                                <p>Monthly delivery of 2 freshly roasted single-origin bags (2 x 250g) matched to your evolving taste profile.</p>
+                                                <div class="prod-price-row">
+                                                    <span class="price">₹1,199<sub>/mo</sub></span>
+                                                    <button class="btn-order btn-telegram-redirect">Order Now</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="product-card">
+                                            <div class="prod-img">
+                                                <i class="fa-solid fa-gift"></i>
+                                            </div>
+                                            <div class="prod-info">
+                                                <h3>Master Roaster Box</h3>
+                                                <p>Premium micro-lot coffee beans packaged with a glass V60 dripper, premium filters, and brewing guide.</p>
+                                                <div class="prod-price-row">
+                                                    <span class="price">₹2,499</span>
+                                                    <button class="btn-order btn-telegram-redirect">Order Now</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab Panel 3: Telegram Assistant -->
+                <section class="panel" id="panel-telegram-bot">
+                    <div class="panel-header-desc">
+                        <h2>Telegram Assistant (BotPress Simulator)</h2>
+                        <p>Simulating the automated BotPress chat interaction connecting Telegram customers with sales.</p>
+                    </div>
+
+                    <div class="telegram-workspace">
+                        <div class="telegram-mobile glass-card">
+                            <div class="mobile-header">
+                                <div class="bot-info-row">
+                                    <div class="bot-avatar">
+                                        <i class="fa-solid fa-robot"></i>
+                                    </div>
+                                    <div class="bot-status">
+                                        <h4>AeroBeans Assistant</h4>
+                                        <span>bot</span>
+                                    </div>
+                                </div>
+                                <div class="bot-actions">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </div>
+                            </div>
+                            <div class="mobile-chat-area" id="telegram-chat-log">
+                                <div class="chat-date">TODAY</div>
+                                <div class="message system">
+                                    Bot started. Type /start to begin.
+                                </div>
+                            </div>
+                            <div class="mobile-input-row">
+                                <input type="text" id="telegram-chat-input" placeholder="Write a message...">
+                                <button id="btn-telegram-send"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="bot-logic-sidebar glass-card">
+                            <h3>Bot Logic Flow</h3>
+                            <div class="logic-step completed">
+                                <div class="step-num">1</div>
+                                <div class="step-desc">
+                                    <strong>Greeting</strong>
+                                    <p>Triggered on /start. Welcomes customer, introduces taste matching.</p>
+                                </div>
+                            </div>
+                            <div class="logic-step completed">
+                                <div class="step-num">2</div>
+                                <div class="step-desc">
+                                    <strong>Catalog & Order Selection</strong>
+                                    <p>Presents interactive buttons for Starter Pack, Explorer, and Master boxes.</p>
+                                </div>
+                            </div>
+                            <div class="logic-step">
+                                <div class="step-num">3</div>
+                                <div class="step-desc">
+                                    <strong>WhatsApp Redirection (GTM Rule)</strong>
+                                    <p>When clicking 'Order' or 'Talk to Human', redirect immediately to: <br><code>https://wa.me/919876543210</code></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab Panel 4: n8n Automation -->
+                <section class="panel" id="panel-n8n-automation">
+                    <div class="panel-header-desc">
+                        <h2>Content Automator (n8n Workflow Simulation)</h2>
+                        <p>Simulates the trigger, AI generator nodes, sanitization, and database logging.</p>
+                    </div>
+
+                    <div class="n8n-workspace">
+                        <!-- Workflow Canvas -->
+                        <div class="n8n-canvas glass-card">
+                            <h3>n8n Workflow Nodes</h3>
+                            <div class="workflow-nodes">
+                                <div class="node-item" id="node-trigger">
+                                    <i class="fa-solid fa-clock node-icon-trigger"></i>
+                                    <div class="node-lbl">Weekly Cron Trigger</div>
+                                </div>
+                                <div class="node-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="node-item" id="node-cmo">
+                                    <i class="fa-solid fa-brain node-icon-ai"></i>
+                                    <div class="node-lbl">AI CMO Agent</div>
+                                </div>
+                                <div class="node-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="node-item" id="node-sanitize">
+                                    <i class="fa-solid fa-code node-icon-js"></i>
+                                    <div class="node-lbl">Sanitize JSON Code</div>
+                                </div>
+                                <div class="node-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="node-item" id="node-sheet">
+                                    <i class="fa-solid fa-table node-icon-sheet"></i>
+                                    <div class="node-lbl">Log Google Sheets</div>
+                                </div>
+                            </div>
+                            <div class="canvas-actions">
+                                <button class="btn btn-accent" id="btn-run-n8n">
+                                    <i class="fa-solid fa-play"></i> Run Automation Workflow
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Data Sheet Preview -->
+                        <div class="sheet-preview-card glass-card">
+                            <h3>Simulated Google Sheet: <code>AeroBeans_Weekly_Marketing_Content</code></h3>
+                            <div class="table-container">
+                                <table class="sheet-table" id="sheet-preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Target Keyword</th>
+                                            <th>Blog Title</th>
+                                            <th>Meta Title</th>
+                                            <th>Meta Description</th>
+                                            <th>Instagram Caption</th>
+                                            <th>LinkedIn Post</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Row loaded dynamically -->
+                                        <tr class="empty-row-msg">
+                                            <td colspan="7">No content generated. Click "Run Automation Workflow" above to generate and log marketing copy.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification system -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
